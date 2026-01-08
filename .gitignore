@@ -1,0 +1,6 @@
+.DS_Store
+__MACOSX/
+*.log
+.env
+GUI/backend/bin/
+GUI/backend/*.exe

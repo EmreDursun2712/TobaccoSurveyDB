@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tobacco DB Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Tobacco DB Panel</h1>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Health</h2>
+      <button id="btnHealth">/api/health</button>
+      <pre id="healthOut" class="out"></pre>
+    </section>
+
+    <section class="card">
+      <h2>One-click Queries</h2>
+
+      <div id="buttons" class="buttons"></div>
+
+      <div class="row" style="margin: 6px 0 10px 0;">
+        <input id="sp_code" placeholder="indicator_code (col002)" />
+        <input id="sp_min" placeholder="min (20)" />
+      </div>
+
+      <!-- IMPORTANT: output is DIV so we can render HTML table -->
+      <div id="output" class="out"></div>
+    </section>
+
+    <section class="card">
+      <h2>Facts (CRUD)</h2>
+
+      <div class="row">
+        <button id="refreshFacts">Refresh last facts</button>
+        <input id="limitFacts" type="number" value="20" min="1" max="200" />
+      </div>
+      <pre id="factsOut" class="out"></pre>
+
+      <h3>Create</h3>
+      <div class="row">
+        <select id="c_state"></select>
+        <select id="c_area"></select>
+        <select id="c_ind"></select>
+        <input id="c_val" placeholder="value" />
+        <button id="createBtn">Create</button>
+      </div>
+
+      <h3>Update (by fact_id)</h3>
+      <div class="row">
+        <input id="u_id" placeholder="fact_id" />
+        <input id="u_val" placeholder="new value" />
+        <button id="updateBtn">Update</button>
+      </div>
+
+      <h3>Delete (by fact_id)</h3>
+      <div class="row">
+        <input id="d_id" placeholder="fact_id" />
+        <button id="deleteBtn">Delete</button>
+      </div>
+
+      <pre id="crudOut" class="out"></pre>
+    </section>
+  </main>
+
+  
+
+  <script src="app.js"></script>
+</body>
+</html>
